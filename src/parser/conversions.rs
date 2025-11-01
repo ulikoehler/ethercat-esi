@@ -272,10 +272,23 @@ impl TryFrom<Device> for S::Device {
             .map(S::Pdo::try_from)
             .collect::<Result<_>>()?;
 
+        let comment = d
+            .items
+            .iter()
+            .filter_map(|p| {
+                if let DeviceProperty::Comment(c) = p {
+                    Some(c.clone())
+                } else {
+                    None
+                }
+            })
+            .next();
+
         Ok(S::Device {
             physics: d.Physics,
             name,
             desc,
+            comment,
             product_code,
             revision_no,
             sm,

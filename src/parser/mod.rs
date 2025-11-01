@@ -100,6 +100,7 @@ pub struct Name {
 pub enum DeviceProperty {
     Type(DeviceType),
     Name(Vec<Name>),
+    Comment(String),
     RxPdo(Vec<RxPdo>),
     TxPdo(Vec<TxPdo>),
     Sm(Vec<Sm>),

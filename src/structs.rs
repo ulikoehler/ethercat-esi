@@ -57,6 +57,7 @@ pub struct Device {
     pub physics: Option<String>,
     pub name: Names,
     pub desc: String,
+    pub comment: Option<String>,
     pub product_code: Option<u32>,
     pub revision_no: Option<u32>,
     pub sm: Vec<Sm>,
